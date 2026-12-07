@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Taverna Trivia</title>
+<meta name="description" content="Cele 10 întrebări ale zilei și runde de trivia cu prietenii, la Hanul cu Întrebări.">
+<meta property="og:title" content="Taverna Trivia — Hanul cu Întrebări">
+<meta property="og:description" content="Cele 10 ale zilei, runde de 10–25 de întrebări și clasament cu prietenii.">
+<meta name="theme-color" content="#2a160a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍺</text></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/pixelify-sans@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/pixelify-sans@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/press-start-2p@5/index.css">
+<style>
+:root{
+  --wood-0:#1c0e06; --wood-1:#2a160a; --wood-2:#3b2314; --wood-3:#5a3419; --wood-4:#7a4a24; --wood-5:#a06a3a;
+  --gold:#f5c542; --gold-2:#d99a1e; --gold-3:#8a5a0a; --gold-hi:#fff0a8;
+  --parch:#ecd9a8; --parch-2:#d9bf83; --ink:#2b1a0c; --ink-2:#5a3a1c;
+  --green:#4c9a3c; --green-d:#24561c; --amber:#e0a52a; --amber-d:#7a5208; --red:#b03a2e; --red-d:#5e1610;
+  --px:4px;
+  --title:"Press Start 2P", monospace;
+  --body:"Pixelify Sans", "VT323", monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--body); color:var(--parch); min-height:100vh; min-height:100dvh;
+  background-color:var(--wood-2);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.55) 0 4px, transparent 4px 72px),
+    repeating-linear-gradient(0deg, rgba(255,220,170,.035) 0 2px, transparent 2px 7px, rgba(0,0,0,.06) 7px 9px, transparent 9px 17px),
+    repeating-linear-gradient(90deg, rgba(0,0,0,.25) 0 4px, transparent 4px 260px),
+    linear-gradient(180deg, #43281a, #321c10);
+  background-attachment:fixed;
+  image-rendering:pixelated;
+  padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse at 50% 30%, rgba(255,170,60,.16), transparent 55%), radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,.65) 100%)}
+#app{position:relative;z-index:1;max-width:580px;margin:0 auto;padding:14px 14px 40px}
+button,input{font-family:inherit}
+.hidden{display:none!important}
+
+/* ---------- SIGN / HEADER ---------- */
+.sign{position:relative;margin:6px auto 18px;padding:18px 14px 14px;text-align:center;
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.35) 0 3px, transparent 3px 26px),
+    repeating-linear-gradient(0deg, rgba(255,255,255,.05) 0 1px, transparent 1px 5px),
+    linear-gradient(180deg,var(--wood-4),var(--wood-3));
+  border:4px solid var(--wood-0);
+  box-shadow: inset 0 0 0 4px #8d5a2e, inset 0 0 0 8px var(--wood-1), 6px 6px 0 rgba(0,0,0,.55);
+}
+.sign .nail{position:absolute;width:8px;height:8px;background:#c9c0a8;box-shadow:inset -2px -2px 0 #6e675a}
+.sign .nail.tl{top:12px;left:12px}.sign .nail.tr{top:12px;right:12px}.sign .nail.bl{bottom:12px;left:12px}.sign .nail.br{bottom:12px;right:12px}
+.sign .chain{position:absolute;top:-22px;width:6px;height:22px;background:repeating-linear-gradient(180deg,#8a8270 0 5px,#4a453a 5px 8px)}
+.sign .chain.l{left:22%}.sign .chain.r{right:22%}
+.logo{font-family:var(--title);color:var(--gold);font-size:clamp(20px,6.4vw,32px);line-height:1.25;letter-spacing:2px;
+  text-shadow:3px 3px 0 var(--gold-3),-1px -1px 0 var(--gold-hi), 0 0 18px rgba(245,197,66,.35)}
+.logo small{display:block;font-size:.5em;letter-spacing:4px;margin-top:6px;color:var(--gold-2)}
+.sub{margin-top:10px;padding:0 40px;font-size:15px!important;color:var(--parch-2);font-size:17px;letter-spacing:1px}
+.sprites{display:flex;justify-content:space-between;align-items:flex-end;position:absolute;left:18px;right:18px;bottom:-4px;pointer-events:none}
+.sprites svg{display:block}
+.flame{animation:flick .45s steps(2) infinite alternate}
+@keyframes flick{from{opacity:1;transform:translateY(0)}to{opacity:.75;transform:translateY(-1px)}}
+
+/* ---------- PANELS ---------- */
+.panel{position:relative;margin:0 0 16px;padding:16px;
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.3) 0 3px, transparent 3px 30px),
+    linear-gradient(180deg,var(--wood-3),#4a2a15);
+  border:4px solid var(--wood-0);
+  box-shadow: inset 0 0 0 3px #7a4a24, 5px 5px 0 rgba(0,0,0,.5);
+}
+.panel h2{font-family:var(--title);font-size:13px;color:var(--gold);letter-spacing:1px;line-height:1.5;margin-bottom:12px;text-shadow:2px 2px 0 var(--gold-3)}
+.parch{position:relative;padding:18px 16px;color:var(--ink);
+  background:
+    radial-gradient(circle at 15% 20%, rgba(150,100,40,.18) 0 18px, transparent 19px),
+    radial-gradient(circle at 85% 75%, rgba(150,100,40,.14) 0 24px, transparent 25px),
+    radial-gradient(ellipse at center, var(--parch) 55%, var(--parch-2) 100%);
+  border:4px solid #3a2410; box-shadow:5px 5px 0 rgba(0,0,0,.5), inset 0 0 0 3px #f6e8c3;
+}
+.muted{opacity:.8}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.spacer{flex:1}
+
+/* ---------- BUTTONS ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;user-select:none;
+  font-size:19px;font-weight:700;color:var(--gold);padding:12px 16px;min-height:52px;
+  background:linear-gradient(180deg,#8d5a2e,#6b3e1f);border:4px solid var(--wood-0);
+  box-shadow:inset 3px 3px 0 #b07a44, inset -3px -3px 0 #4a2a12, 4px 4px 0 rgba(0,0,0,.5);
+  text-shadow:2px 2px 0 #2a160a; transition:transform .05s}
+.btn:active{transform:translate(3px,3px);box-shadow:inset 3px 3px 0 #b07a44, inset -3px -3px 0 #4a2a12, 1px 1px 0 rgba(0,0,0,.5)}
+.btn.gold{color:#3a2008;text-shadow:1px 1px 0 var(--gold-hi);background:linear-gradient(180deg,#f8d258,#d99a1e);box-shadow:inset 3px 3px 0 #fff0a8, inset -3px -3px 0 #8a5a0a, 4px 4px 0 rgba(0,0,0,.5)}
+.btn.block{display:flex;width:100%}
+.btn.small{font-size:16px;min-height:42px;padding:8px 12px}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{cursor:pointer;font-size:16px;padding:8px 11px;color:var(--parch);background:var(--wood-1);border:3px solid var(--wood-0);box-shadow:inset 2px 2px 0 #4a2a12;user-select:none}
+.chip.on{color:#3a2008;background:var(--gold);box-shadow:inset 2px 2px 0 var(--gold-hi), inset -2px -2px 0 var(--gold-2)}
+.chip.num{font-family:var(--title);font-size:12px;padding:12px 14px}
+input.field{width:100%;font-size:20px;padding:10px 12px;color:var(--ink);background:#f6e8c3;border:4px solid #3a2410;outline:none;box-shadow:inset 3px 3px 0 #d9bf83}
+input.field:focus{background:#fff5d6}
+label.lbl{display:block;font-size:16px;margin-bottom:6px;color:var(--ink-2)}
+
+/* ---------- DAILY CARD ---------- */
+.daily-date{font-size:18px;color:var(--parch-2);margin:-4px 0 12px;text-transform:capitalize}
+.streak{font-size:17px;color:var(--gold)}
+.done-box{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;font-size:18px}
+.mini-grid{display:inline-flex;gap:2px;flex-wrap:wrap;vertical-align:middle}
+.mini-grid i{width:12px;height:12px;display:block;border:2px solid rgba(0,0,0,.5)}
+.g{background:var(--green)} .y{background:var(--amber)} .r{background:var(--red)} .n{background:#555}
+
+/* ---------- QUIZ ---------- */
+.qtop{display:flex;align-items:center;gap:10px;margin-bottom:12px;color:var(--gold);font-size:18px}
+.qtop .mode{font-family:var(--title);font-size:10px;line-height:1.5;color:var(--gold-2)}
+.coins{display:flex;align-items:center;gap:6px;font-family:var(--title);font-size:13px;color:var(--gold);text-shadow:2px 2px 0 var(--gold-3)}
+.track{display:flex;gap:4px;margin-bottom:14px}
+.track i{flex:1;height:12px;background:var(--wood-1);border:2px solid var(--wood-0)}
+.track i.cur{background:var(--parch-2);animation:blink .8s steps(2) infinite}
+@keyframes blink{50%{background:var(--gold)}}
+.cat{display:inline-block;font-size:15px;font-weight:700;letter-spacing:.5px;padding:4px 8px;margin-bottom:12px;color:var(--parch);background:var(--ink-2);border:2px solid var(--ink)}
+.qtext{font-size:22px;line-height:1.3;font-weight:500}
+.qtype{font-size:14px;color:var(--ink-2);margin-top:10px;letter-spacing:.5px}
+.answers{display:grid;gap:10px;margin-top:16px}
+.ans{display:flex;align-items:center;gap:12px;text-align:left;cursor:pointer;font-size:19px;line-height:1.2;color:var(--parch);padding:12px;min-height:56px;
+  background:linear-gradient(180deg,#7a4a24,#5a3419);border:4px solid var(--wood-0);
+  box-shadow:inset 3px 3px 0 #a06a3a, inset -3px -3px 0 #3b2314, 4px 4px 0 rgba(0,0,0,.45)}
+.ans:active{transform:translate(2px,2px)}
+.ans .k{flex:none;width:32px;height:32px;display:grid;place-items:center;font-family:var(--title);font-size:12px;color:#3a2008;background:var(--gold);border:3px solid var(--wood-0)}
+.ans.locked{pointer-events:none}
+.ans.ok{background:linear-gradient(180deg,#5fae4c,var(--green));box-shadow:inset 3px 3px 0 #8fd07a, inset -3px -3px 0 var(--green-d),4px 4px 0 rgba(0,0,0,.45)}
+.ans.bad{background:linear-gradient(180deg,#c9493b,var(--red));box-shadow:inset 3px 3px 0 #e57a6c, inset -3px -3px 0 var(--red-d),4px 4px 0 rgba(0,0,0,.45)}
+.ans.dim{opacity:.45}
+.tfrow{grid-template-columns:1fr 1fr}
+.tfrow .ans{justify-content:center;font-size:20px;font-weight:700}
+.yearbox{margin-top:16px}
+.yearin{text-align:center;font-family:var(--title);font-size:28px;letter-spacing:4px;padding:14px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.steps .btn{font-size:17px;min-height:44px;padding:6px}
+.feedback{margin-top:16px;padding:14px;border:4px solid var(--wood-0);color:var(--parch);font-size:18px;line-height:1.35;box-shadow:4px 4px 0 rgba(0,0,0,.45)}
+.feedback.g{background:var(--green-d)} .feedback.y{background:var(--amber-d)} .feedback.r{background:var(--red-d)}
+.feedback b{color:var(--gold)}
+.feedback .verdict{font-family:var(--title);font-size:13px;line-height:1.5;margin-bottom:8px;color:var(--gold)}
+.feedback .fact{margin-top:8px;color:#f3e4bd}
+
+/* ---------- RESULTS ---------- */
+.rank-title{font-family:var(--title);font-size:15px;line-height:1.6;color:var(--gold);text-align:center;text-shadow:2px 2px 0 var(--gold-3)}
+.bigscore{font-family:var(--title);font-size:42px;text-align:center;color:var(--gold);text-shadow:4px 4px 0 var(--gold-3),0 0 20px rgba(245,197,66,.4);margin:14px 0 6px}
+.bigscore small{font-size:14px;color:var(--gold-2)}
+.statline{text-align:center;font-size:19px;color:var(--parch)}
+.res-grid{display:flex;justify-content:center;gap:4px;flex-wrap:wrap;margin:14px 0}
+.res-grid i{width:20px;height:20px;border:3px solid rgba(0,0,0,.55)}
+.review details{border-bottom:2px dashed rgba(58,36,16,.35);padding:10px 0}
+.review summary{list-style:none;cursor:pointer;display:flex;gap:10px;align-items:flex-start;font-size:17px;line-height:1.3}
+.review summary::-webkit-details-marker{display:none}
+.review summary .dot{flex:none;width:16px;height:16px;margin-top:3px;border:2px solid rgba(0,0,0,.6)}
+.review .det{margin:8px 0 0 26px;font-size:16px;line-height:1.35;color:var(--ink-2)}
+.review .det b{color:var(--ink)}
+table.board{width:100%;border-collapse:collapse;font-size:17px}
+.board th{font-size:14px;color:var(--gold-2);text-align:left;padding:4px 6px;font-weight:400}
+.board td{padding:8px 6px;border-top:2px solid rgba(0,0,0,.35);vertical-align:middle}
+.board tr.me td{background:rgba(245,197,66,.14)}
+.board .pos{font-family:var(--title);font-size:11px;color:var(--gold);width:34px}
+.board .pts{font-family:var(--title);font-size:12px;color:var(--gold);text-align:right;white-space:nowrap}
+.board .nm{word-break:break-word}
+.board .mini-grid i{width:10px;height:10px;border-width:1px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:9;padding:12px 16px;font-size:18px;color:#3a2008;background:var(--gold);border:4px solid var(--wood-0);box-shadow:4px 4px 0 rgba(0,0,0,.5);transition:opacity .3s}
+.foot{text-align:center;font-size:15px;color:var(--parch-2);opacity:.75;margin-top:12px}
+.log{font-size:17px;line-height:1.5}.log .mini-grid{flex-wrap:nowrap}
+.log .ln{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:2px dashed rgba(58,36,16,.3)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;text-align:center}
+.stats div{padding:10px 4px;background:var(--wood-1);border:3px solid var(--wood-0)}
+.stats b{display:block;font-family:var(--title);font-size:15px;color:var(--gold);margin-bottom:6px}
+.stats span{font-size:14px;color:var(--parch-2)}
+.challenge{border-color:var(--gold-3);box-shadow:inset 0 0 0 3px var(--gold-2), 5px 5px 0 rgba(0,0,0,.5)}
+@media (max-width:380px){.qtext{font-size:20px}.ans{font-size:17px}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="sign">
+    <span class="chain l"></span><span class="chain r"></span>
+    <span class="nail tl"></span><span class="nail tr"></span><span class="nail bl"></span><span class="nail br"></span>
+    <div class="logo">TAVERNA<small>✦ TRIVIA ✦</small></div>
+    <div class="sub">~ Hanul cu Întrebări ~</div>
+  </header>
+  <main id="view"></main>
+  <div class="foot" id="foot"></div>
+</div>
+<div id="toast" class="toast hidden"></div>
+
+<script>
+/* =====================================================================
+   PIVNIȚA CU ÎNTREBĂRI
+   Fiecare întrebare are un "id" unic și permanent (nu-l schimba și nu-l
+   refolosi — linkurile trimise prietenilor depind de el). Când adaugi
+   întrebări noi, continuă numerotarea de la ultimul id.
+   Tipuri:
+     mc   → {"id","cat","type":"mc","q","options":[4 variante],"answer":indexul corect,"fact"}
+     tf   → {"id","cat","type":"tf","q","answer":true|false,"fact"}
+     year → {"id","cat","type":"year","q","answer":1453,"tol":15,"fact"}  (tol = ± ani acceptați ca „aproape”)
+   ===================================================================== */
+/* Întrebările stau în questions.json, lângă index.html. */
+let QUESTIONS = [];
+/* Prima zi din arhivă. Nu o schimba după ce ai publicat jocul. */
+const START = "2026-12-07";
+/* Câte întrebări intră într-un „lot” de daily-uri (5 zile × 10 întrebări). */
+const BLOCK = 50;
+
+const CATS = {
+  "Istorie":{ic:"⚔️"}, "Filozofie":{ic:"🦉"}, "Artă & Literatură":{ic:"🎨"}, "Științe":{ic:"⚗️"},
+  "Cultură generală":{ic:"🧭"}, "Muzică":{ic:"🎻"}, "Film":{ic:"🎬"}, "Seriale & Pop":{ic:"📺"}, "Jocuri video":{ic:"🎮"}
+};
+const TZ = "Europe/Bucharest";
+const EPOCH = Date.UTC(...START.split("-").map((v,i)=>i===1?v-1:+v));
+const ROUND_SIZES = [10,15,20,25];
+
+/* ---------- utilitare ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem("tt_"+k); return v==null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem("tt_"+k, JSON.stringify(v)); }catch(e){} },
+  del(k){ try{ localStorage.removeItem("tt_"+k); }catch(e){} }
+};
+function seedFrom(str){ let h=1779033703^str.length; for(let i=0;i<str.length;i++){ h=Math.imul(h^str.charCodeAt(i),3432918353); h=h<<13|h>>>19; } h=Math.imul(h^h>>>16,2246822507); h=Math.imul(h^h>>>13,3266489909); return (h^h>>>16)>>>0; }
+function rngFor(str){ let a = seedFrom(str); return () => { a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+function shuffle(arr, rnd=Math.random){ const a=arr.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(rnd()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function b64e(s){ return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); }
+function b64d(s){ s=s.replace(/-/g,"+").replace(/_/g,"/"); while(s.length%4) s+="="; return decodeURIComponent(escape(atob(s))); }
+function todayStr(){ return new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()); }
+function dayIndex(ds){ const [y,m,d]=ds.split("-").map(Number); return Math.round((Date.UTC(y,m-1,d)-EPOCH)/864e5); }
+function prettyDate(ds, opts={weekday:"long",day:"numeric",month:"long"}){ const [y,m,d]=ds.split("-").map(Number); return new Date(Date.UTC(y,m-1,d,12)).toLocaleDateString("ro-RO",{...opts,timeZone:"UTC"}); }
+function shortDate(ds){ const [y,m,d]=ds.split("-"); return `${d}.${m}.${y}`; }
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.remove("hidden"); t.style.opacity=1; clearTimeout(t._h); t._h=setTimeout(()=>{t.style.opacity=0; setTimeout(()=>t.classList.add("hidden"),300)},2200); }
+
+/* ---------- sprite-uri pixel ---------- */
+function sprite(rows, pal, s=4, cls=""){
+  const h=rows.length, w=rows[0].length; let r="";
+  rows.forEach((row,y)=>[...row].forEach((c,x)=>{ if(pal[c]) r+=`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${pal[c].c||pal[c]}"${pal[c].cls?` class="${pal[c].cls}"`:""}/>`; }));
+  return `<svg class="${cls}" width="${w*s}" height="${h*s}" viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges">${r}</svg>`;
+}
+const MUG = ["..wwwwwww...",".wwwwwwwww..",".gwwwwwwwg..",".gyyyyyyyg..",".gyoyyyyygbb",".gyoyyyyyg.b",".gyoyyyyyg.b",".gyoyyyyygbb",".gyyyyyyyg..",".gyyyyyyyg..",".ggggggggg.."];
+const MUG_P = {w:"#f6f0dc",y:"#e8a317",o:"#f7c94a",g:"#3a2410",b:"#3a2410"};
+const CANDLE = ["...f...","..fof..","..fof..","...f...","..www..","..wsw..","..www..","..www..","..wsw..","..www..",".bbbbb.","bbbbbbb"];
+const CANDLE_P = {f:{c:"#f5a623",cls:"flame"},o:{c:"#fff3a0",cls:"flame"},w:"#efe6c8",s:"#cfc29a",b:"#6b6355"};
+const COIN = ["..gggg..",".gyyyyg.","gyywyyyg","gywyyyyg","gyyyyyyg","gyyyyyyg",".gyyyyg.","..gggg.."];
+const COIN_P = {g:"#8a5a0a",y:"#f5c542",w:"#fff3a0"};
+document.querySelector(".sign").insertAdjacentHTML("beforeend",
+  `<div class="sprites">${sprite(CANDLE,CANDLE_P,4)}${sprite(MUG,MUG_P,4)}</div>`);
+
+/* ---------- pivnița ---------- */
+let POOL = [], BY_ID = {}, ALL_IDS = [];
+function loadPool(list){
+  QUESTIONS = Array.isArray(list) ? list : (list.questions || []);
+  POOL = QUESTIONS.filter(q => q && Number.isInteger(q.id) && CATS[q.cat] && ["mc","tf","year"].includes(q.type));
+  BY_ID = Object.fromEntries(POOL.map(q => [q.id, q]));
+  ALL_IDS = POOL.map(q => q.id).sort((a,b)=>a-b);
+}
+
+/* ---------- daily-uri stabile ----------
+   Întrebările se împart în loturi de câte 50, în ordinea id-urilor (1–50, 51–100, …).
+   Fiecare lot complet dă 5 daily-uri a câte 10 întrebări, cu categoriile amestecate.
+   Adăugarea de întrebări noi (id-uri noi, la coadă) NU schimbă zilele deja stabilite.
+   Dacă pivnița se golește, daily-urile reiau loturile vechi până adaugi altele. */
+const blockCache = {};
+function blockDays(b){
+  if(blockCache[b]) return blockCache[b];
+  const ids = ALL_IDS.slice(b*BLOCK, b*BLOCK+BLOCK);
+  const rnd = rngFor("taverna-lot-"+b);
+  const byCat = {};
+  shuffle(ids, rnd).forEach(id => (byCat[BY_ID[id].cat] ||= []).push(id));
+  const cats = shuffle(Object.keys(byCat), rnd), inter = [];
+  while(inter.length < ids.length) cats.forEach(c => byCat[c].length && inter.push(byCat[c].shift()));
+  const per = BLOCK/10, days = Array.from({length:per}, () => []);
+  inter.forEach((id,i) => days[i%per].push(id));
+  return blockCache[b] = days.map(d => shuffle(d, rnd));
+}
+function fullBlocks(){ return Math.floor(ALL_IDS.length / BLOCK); }
+function freshDays(){ return fullBlocks() * BLOCK / 10; }   // câte zile unice are pivnița
+function dailyIds(ds){
+  const fb = fullBlocks(); if(!fb) return shuffle(ALL_IDS, rngFor("d-"+ds)).slice(0,10);
+  const di = Math.max(0, dayIndex(ds)), per = BLOCK/10;
+  const b = Math.floor(di/per) % fb;
+  return blockDays(b)[di % per];
+}
+function roundIds(n, cats){
+  const seen = store.get("seen", {});
+  // fără spoilere: nu intră în runde întrebările din daily-urile următoarelor 7 zile
+  const spoil = new Set(); const t = dayIndex(todayStr());
+  for(let k=0;k<7;k++){ const ds = dateFromIndex(t+k); if(!store.get("res:d:"+ds)) dailyIds(ds).forEach(id=>spoil.add(id)); }
+  let pool = ALL_IDS.filter(id => cats.includes(BY_ID[id].cat));
+  const safe = pool.filter(id => !spoil.has(id));
+  if(safe.length >= n) pool = safe;
+  pool = shuffle(pool).sort((a,b) => (seen[a]||0) - (seen[b]||0));
+  return shuffle(pool.slice(0, n));
+}
+function dateFromIndex(i){ return new Date(EPOCH + i*864e5 + 12*36e5).toISOString().slice(0,10); }
+function optOrder(q){ return shuffle([0,1,2,3], rngFor("opt-"+q.id)); }
+const idsToStr = ids => ids.map(i=>i.toString(36)).join(".");
+const strToIds = s => s.split(".").map(x=>parseInt(x,36)).filter(id => BY_ID[id]);
+
+/* ---------- punctaj ---------- */
+function grade(q, v){
+  if(q.type==="year"){
+    const diff = Math.abs(v - q.answer), tol = q.tol || 10;
+    if(diff===0) return {g:"g", p:10, diff};
+    if(diff<=tol) return {g:"y", p:Math.max(4, Math.round(10 - 6*diff/tol)), diff};
+    return {g:"r", p:0, diff};
+  }
+  return v===q.answer ? {g:"g",p:10} : {g:"r",p:0};
+}
+function rankTitle(pct){
+  if(pct>=90) return "🏆 Bard Legendar";
+  if(pct>=75) return "🛡️ Cavaler al Mesei Rotunde";
+  if(pct>=55) return "🗡️ Aventurier Iscusit";
+  if(pct>=35) return "🪓 Scutier cu Speranțe";
+  return "🐴 Ucenic de Grajd";
+}
+function answerText(q, v){
+  if(v===undefined || v===null) return "—";
+  if(q.type==="mc") return q.options[v];
+  if(q.type==="tf") return v ? "Adevărat" : "Fals";
+  return String(v);
+}
+function correctText(q){
+  if(q.type==="mc") return q.options[q.answer];
+  if(q.type==="tf") return q.answer ? "Adevărat" : "Fals";
+  return String(q.answer);
+}
+
+/* ---------- clasament (masa) ---------- */
+const setKey = g => g.mode==="d" ? "d:"+g.date : "r:"+idsToStr(g.ids);
+function getName(){ return (store.get("name","")||"").trim() || "Călător"; }
+function mergeBoard(key, entries){
+  const b = store.get("board:"+key, []);
+  entries.forEach(e => {
+    if(!e || !e.n) return;
+    const i = b.findIndex(x => x.n.toLowerCase()===e.n.toLowerCase());
+    if(i>=0) b[i]=e; else b.push(e);
+  });
+  store.set("board:"+key, b.slice(-40));
+  return b;
+}
+function encodeBoard(b){ return b64e(JSON.stringify(b.slice(0,20).map(e=>[e.n.slice(0,24),e.p,e.g]))); }
+function decodeBoard(s){ try{ return JSON.parse(b64d(s)).map(a=>({n:String(a[0]).slice(0,24),p:+a[1]||0,g:String(a[2]||"").replace(/[^gyr]/g,"")})); }catch(e){ return []; } }
+function gridHTML(g){ return `<span class="mini-grid">${[...g].map(c=>`<i class="${c}"></i>`).join("")}</span>`; }
+function boardHTML(b, me){
+  const s = b.slice().sort((x,y)=>y.p-x.p || x.n.localeCompare(y.n));
+  return `<table class="board"><tr><th></th><th>Cine</th><th>Răspunsuri</th><th style="text-align:right">Puncte</th></tr>${
+    s.map((e,i)=>`<tr class="${me && e.n.toLowerCase()===me.toLowerCase()?"me":""}"><td class="pos">${["🥇","🥈","🥉"][i]||(i+1)+"."}</td><td class="nm">${esc(e.n)}</td><td>${gridHTML(e.g)}</td><td class="pts">${e.p}</td></tr>`).join("")
+  }</table>`;
+}
+function shareURL(g, board){
+  const u = new URL(location.href.split("?")[0].split("#")[0]);
+  u.searchParams.set("m", g.mode);
+  if(g.mode==="d") u.searchParams.set("d", g.date);
+  u.searchParams.set("q", idsToStr(g.ids));
+  if(board && board.length) u.searchParams.set("t", encodeBoard(board));
+  return u.toString();
+}
+
+/* ---------- stare ---------- */
+let game = null;      // {mode,date,ids,idx,answers:[{v,g,p}]}
+let invite = null;    // provocare primită prin link
+let roundCfg = { n: store.get("lastN", 10), cats: store.get("lastCats", Object.keys(CATS)) };
+
+function parseURL(){
+  const p = new URLSearchParams(location.search);
+  if(!p.get("q")) return;
+  const ids = strToIds(p.get("q"));
+  if(!ids.length) return;
+  const mode = p.get("m")==="d" ? "d" : "r";
+  const date = mode==="d" ? (/^\d{4}-\d{2}-\d{2}$/.test(p.get("d")||"") ? p.get("d") : todayStr()) : null;
+  const board = p.get("t") ? decodeBoard(p.get("t")) : [];
+  invite = { mode, date, ids, board };
+  if(board.length) mergeBoard(setKey(invite), board);
+}
+
+/* ---------- ecrane ---------- */
+function view(html){ $("#view").innerHTML = html; window.scrollTo(0,0); }
+function modeLabel(g){ return g.mode==="d" ? `Cele 10 ale zilei · ${shortDate(g.date)}` : `Rundă de ${g.ids.length}`; }
+
+function dailyStreak(){
+  let d = todayStr(), n = 0;
+  const ok = ds => { const r = store.get("res:d:"+ds); return r && !r.late; };
+  if(!ok(d)){ const t = new Date(Date.parse(d+"T12:00:00Z")-864e5); d = t.toISOString().slice(0,10); }
+  while(ok(d)){ n++; const t = new Date(Date.parse(d+"T12:00:00Z")-864e5); d = t.toISOString().slice(0,10); }
+  return n;
+}
+
+function home(){
+  const today = todayStr(), dres = store.get("res:d:"+today), cur = store.get("cur");
+  const streak = dailyStreak();
+  let inv = "";
+  if(invite){
+    const key = setKey(invite), mine = store.get("res:"+key), board = store.get("board:"+key, invite.board);
+    const who = board.length ? board.map(e=>esc(e.n)).slice(0,3).join(", ") + (board.length>3?" și alții":"") : "Un prieten";
+    inv = `<section class="panel challenge">
+      <h2>🎯 Provocare la masă</h2>
+      <p style="font-size:18px;margin-bottom:10px">${who} te ${board.length>1?"provoacă":"provoacă"} la: <b style="color:var(--gold)">${esc(modeLabel(invite))}</b></p>
+      ${board.length ? boardHTML(board, getName()) : ""}
+      <div style="margin-top:14px">${ mine
+        ? `<button class="btn gold block" data-act="inv-res">📜 Ai jucat-o deja — vezi masa</button>`
+        : `<button class="btn gold block" data-act="inv-play">🍺 Primesc provocarea!</button>` }</div>
+    </section>`;
+  }
+  const catChips = Object.keys(CATS).map(c=>`<span class="chip ${roundCfg.cats.includes(c)?"on":""}" data-cat="${esc(c)}">${CATS[c].ic} ${esc(c)}</span>`).join("");
+  const avail = ALL_IDS.filter(id=>roundCfg.cats.includes(BY_ID[id].cat)).length;
+  view(`
+    <section class="parch" style="margin-bottom:16px">
+      <label class="lbl" for="nm">Cum te strigă hangiul?</label>
+      <input id="nm" class="field" maxlength="24" placeholder="Numele tău la masă" value="${esc(store.get("name",""))}">
+    </section>
+    ${inv}
+    ${cur && cur.idx < cur.ids.length ? `<section class="panel"><h2>⏳ Rundă începută</h2><p style="font-size:18px;margin-bottom:12px">${esc(modeLabel(cur))} — ești la întrebarea ${cur.idx+1}.</p><button class="btn gold block" data-act="resume">Continuă</button></section>` : ""}
+    <section class="panel">
+      <h2>📜 Cele 10 ale zilei</h2>
+      <div class="daily-date">${prettyDate(today)}${streak?` · <span class="streak">🔥 ${streak} ${streak===1?"zi":"zile"} la rând</span>`:""}</div>
+      ${ dres
+        ? `<div class="done-box">${gridHTML(dres.grid)} <b style="color:var(--gold)">${dres.pts} pct</b></div>
+           <button class="btn block" data-act="daily-res">Vezi rezultatul și masa</button>`
+        : `<p style="font-size:18px;margin-bottom:12px" class="muted">Aceleași 10 întrebări pentru toți, azi. Mâine, altele.</p>
+           <button class="btn gold block" data-act="daily">⚔️ La luptă!</button>` }
+    </section>
+    <section class="panel">
+      <h2>🎲 Rundă la masă</h2>
+      <div class="chips" style="margin-bottom:14px">${ROUND_SIZES.map(n=>`<span class="chip num ${roundCfg.n===n?"on":""}" data-n="${n}">${n}</span>`).join("")}</div>
+      <div class="chips" style="margin-bottom:8px">${catChips}</div>
+      <div class="row" style="margin-bottom:14px;font-size:16px"><span class="muted">${avail} întrebări în butoi</span><span class="spacer"></span><span class="chip" data-act="allcats">${roundCfg.cats.length===Object.keys(CATS).length?"Golește":"Toate"}</span></div>
+      <button class="btn gold block" data-act="round" ${avail? "":"disabled"}>🎲 Aruncă zarul</button>
+    </section>
+    <div class="row" style="gap:10px">
+      <button class="btn" style="flex:1" data-act="archive">📚 Arhiva</button>
+      <button class="btn" style="flex:1" data-act="ledger">📖 Registrul</button>
+    </div>
+    ${(()=>{ const left = freshDays() - dayIndex(today) - 1; return left <= 7 ? `<p class="foot" style="margin-top:14px">${left>0?`⚠️ Pivnița mai are întrebări noi pentru ${left} ${left===1?"zi":"zile"}.`:"⚠️ Pivnița s-a golit: daily-urile reiau întrebări vechi."} Hangiul cere întrebări noi!</p>` : ""; })()}
+  `);
+  $("#nm").addEventListener("input", e => store.set("name", e.target.value.trim()));
+}
+
+function startGame(g){
+  game = { mode:g.mode, date:g.date||null, ids:g.ids.slice(), idx:0, answers:[] };
+  store.set("cur", game);
+  renderQ();
+}
+
+function renderQ(){
+  const q = BY_ID[game.ids[game.idx]], n = game.ids.length;
+  const pts = game.answers.reduce((s,a)=>s+a.p,0);
+  const track = game.ids.map((_,i)=>{ const a=game.answers[i]; return `<i class="${a?a.g:(i===game.idx?"cur":"")}"></i>`; }).join("");
+  let body = "";
+  if(q.type==="mc"){
+    body = `<div class="answers">${optOrder(q).map((oi,k)=>`<button class="ans" data-v="${oi}"><span class="k">${"ABCD"[k]}</span><span>${esc(q.options[oi])}</span></button>`).join("")}</div>`;
+  }else if(q.type==="tf"){
+    body = `<div class="answers tfrow"><button class="ans" data-v="true">👍 Adevărat</button><button class="ans" data-v="false">👎 Fals</button></div>`;
+  }else{
+    body = `<div class="yearbox">
+      <input id="yr" class="field yearin" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="????" autocomplete="off">
+      <div class="steps"><button class="btn" data-step="-10">−10</button><button class="btn" data-step="-1">−1</button><button class="btn" data-step="1">+1</button><button class="btn" data-step="10">+10</button></div>
+      <button class="btn gold block" data-act="year">🔨 Bat cu pumnul în masă</button>
+    </div>`;
+  }
+  const tl = {mc:"Grilă · un singur răspuns corect", tf:"Adevărat sau fals?", year:`Ghicește anul · ±${q.tol||10} ani = aproape`}[q.type];
+  view(`
+    <div class="qtop"><span class="mode">${esc(modeLabel(game))}</span><span class="spacer"></span><span class="coins">${sprite(COIN,COIN_P,3)} ${pts}</span></div>
+    <div class="track">${track}</div>
+    <section class="parch">
+      <div class="row"><span class="cat">${CATS[q.cat].ic} ${esc(q.cat)}</span><span class="spacer"></span><span style="font-family:var(--title);font-size:11px;color:var(--ink-2)">${game.idx+1}/${n}</span></div>
+      <div class="qtext">${esc(q.q)}</div>
+      <div class="qtype">${tl}</div>
+    </section>
+    ${body}
+    <div id="fb"></div>
+    <div style="margin-top:22px;text-align:center"><span class="chip" data-act="quit">🚪 Ieși la poartă</span></div>
+  `);
+  if(q.type==="year"){ const yr=$("#yr"); yr.addEventListener("keydown",e=>{ if(e.key==="Enter") submitYear(); }); }
+}
+
+function answer(v){
+  if(game.answers[game.idx]) return;
+  const q = BY_ID[game.ids[game.idx]], r = grade(q, v);
+  game.answers[game.idx] = { v, g:r.g, p:r.p };
+  store.set("cur", game);
+  const seen = store.get("seen", {}); seen[q.id]=(seen[q.id]||0)+1; store.set("seen", seen);
+  // marcaje vizuale
+  document.querySelectorAll(".ans").forEach(b=>{
+    b.classList.add("locked");
+    const bv = q.type==="tf" ? b.dataset.v==="true" : +b.dataset.v;
+    if(bv===q.answer) b.classList.add("ok");
+    else if(bv===v) b.classList.add("bad");
+    else b.classList.add("dim");
+  });
+  document.querySelectorAll("[data-step],[data-act=year]").forEach(b=>b.disabled=true);
+  const yr = $("#yr"); if(yr) yr.disabled = true;
+  const verdict = r.g==="g" ? (q.type==="year"?"🎯 Fix pe an!":"✨ Corect!") : r.g==="y" ? `🍺 Aproape! (la ${r.diff} ${r.diff===1?"an":"ani"})` : "💀 Ți-a scăpat!";
+  const extra = q.type==="year" ? `Răspuns: <b>${q.answer}</b> · tu: <b>${v}</b> · +${r.p} pct` : r.g==="g" ? `+${r.p} pct` : `Răspunsul corect: <b>${esc(correctText(q))}</b>`;
+  const last = game.idx === game.ids.length-1;
+  $("#fb").innerHTML = `<div class="feedback ${r.g}"><div class="verdict">${verdict}</div>${extra}${q.fact?`<div class="fact">📜 ${esc(q.fact)}</div>`:""}</div>
+    <button class="btn gold block" style="margin-top:14px" data-act="next">${last?"🏁 Vezi socoteala":"Următoarea ➜"}</button>`;
+  // actualizează monedele și bara
+  const pts = game.answers.reduce((s,a)=>s+a.p,0);
+  document.querySelector(".coins").innerHTML = `${sprite(COIN,COIN_P,3)} ${pts}`;
+  document.querySelectorAll(".track i")[game.idx].className = r.g;
+  $("#fb").scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+function submitYear(){
+  const yr=$("#yr"), v=parseInt(yr.value,10);
+  if(!Number.isFinite(v) || v<1 || v>2100){ toast("Scrie un an între 1 și 2100"); yr.focus(); return; }
+  answer(v);
+}
+
+function finish(){
+  const key = setKey(game);
+  const pts = game.answers.reduce((s,a)=>s+a.p,0);
+  const grid = game.answers.map(a=>a.g).join("");
+  const res = { mode:game.mode, date:game.date, ids:game.ids, answers:game.answers.map(a=>a.v), grid, pts, ts:Date.now(), late: game.mode==="d" && game.date!==todayStr() };
+  store.set("res:"+key, res);
+  const log = store.get("log", []); log.unshift({ key, mode:game.mode, date:game.date||todayStr(), n:game.ids.length, pts, grid }); store.set("log", log.slice(0,200));
+  mergeBoard(key, [{ n:getName(), p:pts, g:grid }]);
+  store.del("cur");
+  results(key);
+}
+
+function results(key){
+  const res = store.get("res:"+key); if(!res){ home(); return; }
+  const g = { mode:res.mode, date:res.date, ids:res.ids };
+  const n = res.ids.length, max = n*10, pct = Math.round(100*res.pts/max);
+  const nG = [...res.grid].filter(c=>c==="g").length, nY = [...res.grid].filter(c=>c==="y").length;
+  const board = mergeBoard(key, [{ n:getName(), p:res.pts, g:res.grid }]);
+  const review = res.ids.map((id,i)=>{
+    const q = BY_ID[id]; if(!q) return "";
+    const gg = res.grid[i]||"n";
+    return `<details><summary><span class="dot ${gg}"></span><span><b>${i+1}.</b> ${esc(q.q)}</span></summary>
+      <div class="det">Tu: <b>${esc(answerText(q,res.answers[i]))}</b>${gg!=="g"?` · Corect: <b>${esc(correctText(q))}</b>`:""}${q.fact?`<br>📜 ${esc(q.fact)}`:""}</div></details>`;
+  }).join("");
+  view(`
+    <section class="panel">
+      <div class="qtop" style="justify-content:center"><span class="mode">${esc(modeLabel(g))}</span></div>
+      <div class="rank-title">${rankTitle(pct)}</div>
+      <div class="bigscore">${res.pts}<small> / ${max}</small></div>
+      <div class="statline">${nG+nY}/${n} nimerite${nY?` · ${nY} „aproape”`:""}</div>
+      <div class="res-grid">${[...res.grid].map(c=>`<i class="${c}"></i>`).join("")}</div>
+      <button class="btn gold block" data-act="share" data-key="${esc(key)}">📯 Trimite la prieteni</button>
+    </section>
+    <section class="panel">
+      <h2>🍻 Masa</h2>
+      ${boardHTML(board, getName())}
+      <p class="muted" style="font-size:15px;margin-top:10px">Fiecare prieten care joacă din linkul tău se adaugă la masă când trimite mai departe.</p>
+    </section>
+    <section class="parch review" style="margin-bottom:16px">
+      <label class="lbl">Ce-ai nimerit și ce nu (atinge o întrebare)</label>${review}
+    </section>
+    <div class="row" style="gap:10px">
+      <button class="btn" style="flex:1" data-act="home">🏠 La han</button>
+      <button class="btn" style="flex:1" data-act="again">🎲 Altă rundă</button>
+    </div>
+  `);
+}
+
+async function share(key){
+  const res = store.get("res:"+key); if(!res) return;
+  const g = { mode:res.mode, date:res.date, ids:res.ids };
+  const board = store.get("board:"+key, []);
+  const url = shareURL(g, board);
+  const n = res.ids.length, nG=[...res.grid].filter(c=>c==="g").length, nY=[...res.grid].filter(c=>c==="y").length;
+  const emo = [...res.grid].map(c=>({g:"🟩",y:"🟨",r:"🟥"}[c])).join("");
+  const text = `🍺 Taverna Trivia · ${modeLabel(g)}\n🏅 ${getName()}: ${res.pts}/${n*10} · ${nG+nY}/${n} nimerite${nY?` (${nY} aproape)`:""}\n${emo}\nBate-mă dacă poți 👉`;
+  try{
+    if(navigator.share){ await navigator.share({ title:"Taverna Trivia", text, url }); return; }
+  }catch(e){ if(e && e.name==="AbortError") return; }
+  try{ await navigator.clipboard.writeText(text+" "+url); toast("Copiat! Lipește-l în chat 🍻"); }
+  catch(e){ prompt("Copiază și trimite:", text+" "+url); }
+}
+
+function archive(){
+  const today = todayStr(), last = dayIndex(today);
+  let rows = "";
+  for(let i=last; i>=0; i--){
+    const ds = dateFromIndex(i), r = store.get("res:d:"+ds);
+    rows += `<div class="ln" data-day="${ds}" style="cursor:pointer">
+      <span style="min-width:118px">${i===last?"<b>Azi</b>":prettyDate(ds,{weekday:"short",day:"numeric",month:"short"})}</span>
+      <span style="opacity:.6;font-size:14px">#${i+1}</span><span class="spacer"></span>
+      ${r ? `${gridHTML(r.grid)}<b style="min-width:40px;text-align:right">${r.pts}</b>` : `<span class="chip" style="font-size:14px;padding:4px 8px">Joacă ⚔️</span>`}
+    </div>`;
+  }
+  view(`
+    <section class="panel">
+      <h2>📚 Arhiva daily-urilor</h2>
+      <p style="font-size:17px" class="muted">Fiecare zi are setul ei de 10 întrebări. Le poți juca pe cele ratate — nu-ți strică seria, dar nici n-o cresc.</p>
+    </section>
+    <section class="parch log" style="margin-bottom:16px">${rows}</section>
+    <button class="btn block" data-act="home">🏠 La han</button>
+  `);
+}
+
+function ledger(){
+  const log = store.get("log", []);
+  const plays = log.length, avg = plays ? Math.round(log.reduce((s,l)=>s+100*l.pts/(l.n*10),0)/plays) : 0;
+  const best = log.reduce((m,l)=>Math.max(m, Math.round(100*l.pts/(l.n*10))), 0);
+  const bySize = [10,15,20,25].map(n=>{ const L=log.filter(l=>l.mode==="r"&&l.n===n); return L.length?`<div><b>${Math.max(...L.map(l=>l.pts))}</b><span>record rundă ${n}</span></div>`:""; }).join("");
+  const dl = log.filter(l=>l.mode==="d");
+  view(`
+    <section class="panel">
+      <h2>📖 Registrul tavernei</h2>
+      <div class="stats"><div><b>${plays}</b><span>runde jucate</span></div><div><b>${avg}%</b><span>medie</span></div><div><b>🔥${dailyStreak()}</b><span>zile la rând</span></div></div>
+      <div class="stats">${dl.length?`<div><b>${Math.max(...dl.map(l=>l.pts))}</b><span>record zilnic</span></div>`:""}${bySize}<div><b>${best}%</b><span>cea mai bună</span></div></div>
+    </section>
+    <section class="parch log" style="margin-bottom:16px">
+      <label class="lbl">Ultimele isprăvi</label>
+      ${log.length ? log.slice(0,40).map(l=>`<div class="ln" data-open="${esc(l.key)}" style="cursor:pointer">${gridHTML(l.grid)}<span class="spacer"></span><span>${l.mode==="d"?"📜 "+shortDate(l.date):"🎲 "+l.n}</span><b style="min-width:52px;text-align:right">${l.pts}</b></div>`).join("") : `<p>Nicio ispravă încă. Hangiul așteaptă.</p>`}
+    </section>
+    <button class="btn block" data-act="home">🏠 La han</button>
+  `);
+}
+
+/* ---------- evenimente ---------- */
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-act],[data-v],[data-n],[data-cat],[data-step],[data-open],[data-day]"); if(!t) return;
+  if(t.dataset.v!==undefined && t.classList.contains("ans")){ const q=BY_ID[game.ids[game.idx]]; answer(q.type==="tf" ? t.dataset.v==="true" : +t.dataset.v); return; }
+  if(t.dataset.n){ roundCfg.n=+t.dataset.n; store.set("lastN",roundCfg.n); home(); return; }
+  if(t.dataset.cat){ const c=t.dataset.cat; roundCfg.cats = roundCfg.cats.includes(c) ? roundCfg.cats.filter(x=>x!==c) : [...roundCfg.cats,c]; store.set("lastCats",roundCfg.cats); home(); return; }
+  if(t.dataset.step){ const yr=$("#yr"); const base=parseInt(yr.value,10); yr.value = Math.min(2100, Math.max(1, (Number.isFinite(base)?base:1900) + +t.dataset.step)); return; }
+  if(t.dataset.open){ results(t.dataset.open); return; }
+  if(t.dataset.day){ const ds=t.dataset.day; store.get("res:d:"+ds) ? results("d:"+ds) : startGame({mode:"d", date:ds, ids:dailyIds(ds)}); return; }
+  const a = t.dataset.act;
+  if(a==="daily"){ const d=todayStr(); startGame({mode:"d", date:d, ids:dailyIds(d)}); }
+  else if(a==="daily-res"){ results("d:"+todayStr()); }
+  else if(a==="round"){ startGame({mode:"r", ids:roundIds(roundCfg.n, roundCfg.cats)}); }
+  else if(a==="allcats"){ roundCfg.cats = roundCfg.cats.length===Object.keys(CATS).length ? [] : Object.keys(CATS); store.set("lastCats",roundCfg.cats); home(); }
+  else if(a==="inv-play"){ startGame(invite); }
+  else if(a==="inv-res"){ results(setKey(invite)); }
+  else if(a==="resume"){ game = store.get("cur"); game.answers[game.idx] ? (game.idx++, game.idx>=game.ids.length?finish():renderQ()) : renderQ(); }
+  else if(a==="year"){ submitYear(); }
+  else if(a==="next"){ game.idx++; store.set("cur",game); game.idx>=game.ids.length ? finish() : renderQ(); }
+  else if(a==="quit"){ if(confirmQuit()) { home(); } }
+  else if(a==="share"){ share(t.dataset.key); }
+  else if(a==="home"){ home(); }
+  else if(a==="again"){ home(); setTimeout(()=>document.querySelector("[data-act=round]")?.scrollIntoView({behavior:"smooth",block:"center"}),50); }
+  else if(a==="ledger"){ ledger(); }
+  else if(a==="archive"){ archive(); }
+});
+function confirmQuit(){ toast("Runda rămâne salvată — o poți continua de la han."); return true; }
+document.addEventListener("keydown", e => {
+  if(!game || !document.querySelector(".ans, #yr") || e.target.tagName==="INPUT") return;
+  const q = BY_ID[game.ids[game.idx]];
+  if(game.answers[game.idx]){ if(e.key==="Enter"||e.key===" ") document.querySelector("[data-act=next]")?.click(); return; }
+  if(q.type==="mc" && /^[1-4a-dA-D]$/.test(e.key)){ const i = /\d/.test(e.key) ? +e.key-1 : "abcd".indexOf(e.key.toLowerCase()); document.querySelectorAll(".ans")[i]?.click(); }
+  if(q.type==="tf"){ if(/^[aA]$/.test(e.key)) document.querySelector('[data-v="true"]').click(); if(/^[fF]$/.test(e.key)) document.querySelector('[data-v="false"]').click(); }
+});
+
+/* ---------- pornire ---------- */
+view(`<section class="panel"><h2>🕯️ Hangiul coboară în pivniță…</h2></section>`);
+fetch("questions.json?v=" + todayStr(), {cache:"no-cache"})
+  .then(r => { if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+  .then(data => {
+    loadPool(data);
+    if(!POOL.length) throw new Error("questions.json nu conține întrebări valide");
+    parseURL();
+    $("#foot").textContent = `${POOL.length} întrebări în pivniță · ${Object.keys(CATS).length} categorii`;
+    home();
+  })
+  .catch(err => view(`<section class="panel"><h2>💀 Pivnița e încuiată</h2>
+    <p style="font-size:18px;line-height:1.4">Nu pot citi <b>questions.json</b> (${esc(err.message)}).<br><br>
+    Verifică să fie urcat lângă index.html și să fie JSON valid. Dacă deschizi fișierul direct de pe calculator (file://), browserul blochează citirea — joacă de pe GitHub Pages.</p></section>`));
+</script>
+</body>
+</html>
